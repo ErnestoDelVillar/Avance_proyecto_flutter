@@ -13,9 +13,7 @@ import 'tables/types.dart';
 
 part 'app_database.g.dart';
 
-@DriftDatabase(
-  tables: [Pokemons, Types, PokemonTypes, Favorites, SyncMetadata],
-)
+@DriftDatabase(tables: [Pokemons, Types, PokemonTypes, Favorites, SyncMetadata])
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 

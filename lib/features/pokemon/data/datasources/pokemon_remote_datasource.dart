@@ -30,11 +30,10 @@ query CatalogPage($limit: Int!, $offset: Int!) {
 ''';
 
 class PokemonRemoteDataSource {
-
   PokemonRemoteDataSource(
-      this._client, {
-        this.timeout = const Duration(seconds: 15),
-      });
+    this._client, {
+    this.timeout = const Duration(seconds: 15),
+  });
 
   final GraphQLClient _client;
   final Duration timeout;
@@ -47,12 +46,12 @@ class PokemonRemoteDataSource {
     try {
       result = await _client
           .query(
-        QueryOptions(
-          document: gql(_catalogQuery),
-          variables: {'limit': limit, 'offset': offset},
-          fetchPolicy: FetchPolicy.noCache,
-        ),
-      )
+            QueryOptions(
+              document: gql(_catalogQuery),
+              variables: {'limit': limit, 'offset': offset},
+              fetchPolicy: FetchPolicy.noCache,
+            ),
+          )
           .timeout(timeout);
     } on TimeoutException {
       throw const TimeoutFailure();

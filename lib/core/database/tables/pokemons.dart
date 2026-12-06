@@ -5,7 +5,6 @@ import 'package:drift/drift.dart';
 @TableIndex(name: 'idx_pokemons_name', columns: {#name})
 @TableIndex(name: 'idx_pokemons_dex', columns: {#nationalDexNumber})
 class Pokemons extends Table {
-
   /// Id remoto de PokeAPI.
   IntColumn get id => integer()();
   TextColumn get name => text()();

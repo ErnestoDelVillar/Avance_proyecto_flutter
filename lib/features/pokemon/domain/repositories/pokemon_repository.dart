@@ -1,6 +1,11 @@
-/// Contrato del repositorio. En el paso 4 se agrega la lectura reactiva.
+import '../entities/pokemon.dart';
+
 abstract class PokemonRepository {
-  /// Descarga el catálogo desde PokeAPI y lo guarda en la base local.
-  /// Lanza un `Failure` si algo falla; los datos ya guardados se conservan.
+  /// Sincronización remoto → local: descarga el catálogo de PokeAPI
+  /// y lo guarda en la base local. Si falla, los datos locales válidos se conservan.
   Future<void> syncCatalogFromRemote();
+
+  /// Catálogo observable desde la base local, ordenado por número de Pokédex.
+  /// Emite una lista nueva cada vez que cambian los datos guardados.
+  Stream<List<Pokemon>> watchCatalog();
 }

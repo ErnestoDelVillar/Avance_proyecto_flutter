@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 
 import '../../../../core/database/app_database.dart';
 import '../dtos/pokemon_dto.dart';
+import '../../domain/entities/pokemon.dart';
 
 /// Convierte DTOs en filas de Drift.
 class PokemonMapper {
@@ -33,6 +34,17 @@ class PokemonMapper {
           slot: Value(t.slot),
         ),
     ];
+  }
+
+  /// Fila de Drift + nombres de tipo → entidad del dominio.
+  static Pokemon toEntity(PokemonRow row, List<String> typeNames) {
+    return Pokemon(
+      id: row.id,
+      name: row.name,
+      nationalDexNumber: row.nationalDexNumber,
+      spriteUrl: row.spriteUrl,
+      types: typeNames,
+    );
   }
 
   /// Misma ruta que usa PokeAPI para `front_default`.

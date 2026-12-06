@@ -19,12 +19,12 @@ class TimeoutFailure extends Failure {
 
 class RateLimitFailure extends Failure {
   const RateLimitFailure()
-      : super('Demasiadas solicitudes. Intenta de nuevo más tarde.');
+    : super('Demasiadas solicitudes. Intenta de nuevo más tarde.');
 }
 
 class ServerFailure extends Failure {
   const ServerFailure({this.statusCode})
-      : super('El servidor respondió con un error.');
+    : super('El servidor respondió con un error.');
 
   final int? statusCode;
 }
@@ -35,7 +35,7 @@ class GraphqlFailure extends Failure {
 
 class InvalidDataFailure extends Failure {
   const InvalidDataFailure()
-      : super('La respuesta del servidor no tiene el formato esperado.');
+    : super('La respuesta del servidor no tiene el formato esperado.');
 }
 
 class UnknownFailure extends Failure {

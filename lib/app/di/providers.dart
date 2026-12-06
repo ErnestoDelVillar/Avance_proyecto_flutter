@@ -8,6 +8,8 @@ import '../../features/pokemon/data/datasources/pokemon_remote_datasource.dart';
 import '../../features/pokemon/data/repositories/pokemon_repository_impl.dart';
 import '../../features/pokemon/domain/repositories/pokemon_repository.dart';
 
+import '../../core/network/sprite_cache.dart';
+
 /// Raíz de composición: único lugar que une data con el resto de la app.
 final appDatabaseProvider = Provider<AppDatabase>((ref) {
   final db = AppDatabase();
@@ -15,12 +17,14 @@ final appDatabaseProvider = Provider<AppDatabase>((ref) {
   return db;
 });
 
-final graphQLClientProvider =
-Provider<GraphQLClient>((ref) => createGraphQLClient());
+final graphQLClientProvider = Provider<GraphQLClient>(
+  (ref) => createGraphQLClient(),
+);
 
 final pokemonRepositoryProvider = Provider<PokemonRepository>((ref) {
   return PokemonRepositoryImpl(
     remote: PokemonRemoteDataSource(ref.watch(graphQLClientProvider)),
     local: PokemonLocalDataSource(ref.watch(appDatabaseProvider)),
+    spriteCache: spriteCache,
   );
 });
